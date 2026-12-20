@@ -1,0 +1,100 @@
+[{
+  "_id": {
+    "$oid": "6b27df8775fbaa3b34e7e1b1"
+  },
+  "title": "Inernet",
+  "category": "Internet",
+  "location": "D block",
+  "description": "wifi connection is too poor",
+  "status": "Resolved",
+  "student": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "createdAt": {
+    "$date": "2026-12-20T14:00:39.010Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T14:05:24.795Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b27e03075fbaa3b34e7e1c0"
+  },
+  "title": "Furniture",
+  "category": "Furniture",
+  "location": "B block",
+  "description": "poor condition",
+  "status": "Pending",
+  "student": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "createdAt": {
+    "$date": "2026-12-20T14:03:28.830Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T14:03:28.830Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b27e04f75fbaa3b34e7e1c3"
+  },
+  "title": "Labs Issue",
+  "category": "Laboratory",
+  "location": "B block",
+  "description": "no pcs",
+  "status": "In Progress",
+  "student": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "createdAt": {
+    "$date": "2026-12-20T14:03:59.594Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T14:05:21.129Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b27e06c75fbaa3b34e7e1c6"
+  },
+  "title": "Electric problem",
+  "category": "Electricity",
+  "location": "A block",
+  "description": "poor lighting",
+  "status": "Resolved",
+  "student": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "createdAt": {
+    "$date": "2026-12-20T14:04:28.187Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T14:05:19.380Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b27e08e75fbaa3b34e7e1c9"
+  },
+  "title": "LED issue",
+  "category": "Classroom",
+  "location": "C block",
+  "description": "Leds are not working",
+  "status": "In Progress",
+  "student": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "createdAt": {
+    "$date": "2026-12-20T14:05:02.767Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T14:05:17.177Z"
+  },
+  "__v": 0
+}]

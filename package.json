@@ -1,0 +1,19 @@
+{
+  "name": "campus-complaint-system",
+  "version": "1.0.0",
+  "description": "Campus Complaint and Maintenance Management System (CSE-494 Final Term)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seedAdmin.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.5.0"
+  }
+}

@@ -1,0 +1,32 @@
+[{
+  "_id": {
+    "$oid": "6b27d71a465a35cdb93e3681"
+  },
+  "name": "Administrator",
+  "email": "admin@campus.local",
+  "password": "$2a$10$y.UP36uVPbNaR/AlBwm21eTI0zW1XTeN4kNh8kzdPua8gYPqmbvPu",
+  "role": "admin",
+  "createdAt": {
+    "$date": "2026-12-20T13:24:42.008Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T13:24:42.008Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b27d9ba64ff2bec67c4df64"
+  },
+  "name": "Laiba Azhar",
+  "email": "laiba593@gmail.com",
+  "password": "$2a$10$GeO1VPUKsEpxOoLCNAjuseqAYD56Lp.uihXDXJeqWqGgW.tpYqolC",
+  "role": "student",
+  "createdAt": {
+    "$date": "2026-12-20T13:35:54.198Z"
+  },
+  "updatedAt": {
+    "$date": "2026-12-20T13:35:54.198Z"
+  },
+  "__v": 0
+}]

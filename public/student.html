@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare - My complaints</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div id="brand"></div>
+  <div class="who"><div class="avatar" id="av"></div><span class="name" id="who"></span><button class="btn ghost" onclick="logout()">Log out</button></div></header>
+<div class="wrap">
+  <div class="banner"><h1 id="hello">Your complaints</h1><p>Report a problem on campus and follow its progress here.</p></div>
+  <div class="cols">
+    <section class="panel" aria-labelledby="fh">
+      <h2 id="fh">New complaint</h2>
+      <div class="field"><label for="t">Title</label><input id="t" type="text" maxlength="100" placeholder="Projector not working"></div>
+      <fieldset class="field"><legend>Category</legend><div class="chips" id="chips"></div></fieldset>
+      <div class="field"><label for="l">Location</label><input id="l" type="text" placeholder="Building and room number"></div>
+      <div class="field"><label for="d">Description</label><textarea id="d" maxlength="1000" placeholder="Describe what is wrong and since when"></textarea></div>
+      <button class="btn block" id="sub">Submit complaint</button><div id="m" class="msg" role="alert"></div>
+    </section>
+    <section aria-labelledby="lh">
+      <div class="list-head"><h2 id="lh">My complaints</h2><span id="count"></span></div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CATS = ['Classroom','Laboratory','Furniture','Electricity','Internet'];
+const STEP = { 'Pending': 1, 'In Progress': 2, 'Resolved': 3 };
+$('brand').innerHTML = brandHTML();
+$('chips').innerHTML = CATS.map((c, i) => `<label class="chip"><input type="radio" name="cat" value="${c}" ${i === 0 ? 'checked' : ''}><span>${icon(c,18)}${c}</span></label>`).join('');
+async function load() {
+  const list = await api('GET', '/api/complaints/mine');
+  $('count').textContent = list.length ? `${list.length} submitted` : '';
+  $('list').innerHTML = list.length ? list.map(c => `
+    <article class="ticket ${slug(c.status)}">
+      <div class="ticket-top">
+        <div class="cat-ic c-${slug(c.category)}" title="${esc(c.category)}">${icon(c.category, 22)}</div>
+        <div><h3>${esc(c.title)}</h3><div class="meta">${esc(c.category)} in ${esc(c.location)}, submitted ${fmtDate(c.createdAt)}</div></div>
+        ${pill(c.status)}
+      </div>
+      <p>${esc(c.description)}</p>
+      <div class="steps s${STEP[c.status]}" role="img" aria-label="Progress: ${esc(c.status)}"><i></i><i></i><i></i></div>
+    </article>`).join('')
+    : `<div class="empty">${icon('Inbox', 44)}<b>No complaints yet</b>Use the form to report your first problem.</div>`;
+}
+$('sub').onclick = async () => {
+  try {
+    await api('POST', '/api/complaints', { title: $('t').value, category: document.querySelector('input[name=cat]:checked').value, location: $('l').value, description: $('d').value });
+    ['t','l','d'].forEach(i => $(i).value = ''); $('m').textContent = ''; toast('Complaint submitted'); load();
+  } catch (e) { show($('m'), e.message); }
+};
+requireRole('student').then(u => {
+  $('who').textContent = u.name; $('av').textContent = u.name.charAt(0).toUpperCase();
+  $('hello').textContent = `Hello, ${u.name.split(' ')[0]}`; load();
+});
+</script></body></html>

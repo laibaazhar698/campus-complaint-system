@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare - Sign in</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="auth">
+  <aside class="auth-hero">
+    <div>
+      <div id="brand"></div>
+      <h1>Report it. Track it. Get it fixed.</h1>
+      <p>Tell the university about broken equipment or facilities and follow each complaint until it is resolved.</p>
+      <div class="cats" id="cats"></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+        
+        <circle cx="520" cy="60" r="34" fill="#f2c14e" opacity=".9"/>
+        <g fill="#0f2150"><rect x="120" y="90" width="400" height="130"/><rect x="250" y="40" width="140" height="180"/><path d="M240 40l80-34 80 34z"/></g>
+        <g fill="#2a4a8f"><rect x="140" y="110" width="30" height="40"/><rect x="190" y="110" width="30" height="40"/><rect x="420" y="110" width="30" height="40"/><rect x="470" y="110" width="30" height="40"/><rect x="270" y="62" width="30" height="40"/><rect x="340" y="62" width="30" height="40"/></g>
+        <g fill="#f2c14e"><rect x="190" y="110" width="30" height="40"/><rect x="340" y="62" width="30" height="40"/><rect x="470" y="110" width="30" height="40"/></g>
+        <rect x="298" y="150" width="44" height="70" rx="3" fill="#2a4a8f"/><rect x="316" y="6" width="3" height="22" fill="#7f95c4"/>
+        <path d="M0 200h640v20H0z" fill="#0d1b2e"/>
+        <g fill="#1d3a6e"><circle cx="60" cy="176" r="22"/><rect x="57" y="190" width="6" height="30"/><circle cx="590" cy="180" r="18"/><rect x="587" y="192" width="6" height="28"/></g>
+      </svg>
+    </div>
+  </aside>
+
+  <main class="auth-form"><div class="auth-card">
+    <h2 id="title">Welcome back</h2>
+    <p class="sub" id="sub">Sign in to submit or manage complaints.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabLogin" aria-selected="true">Log in</button>
+      <button role="tab" id="tabReg" aria-selected="false">Create account</button>
+    </div>
+
+    <div id="loginBox">
+      <div class="field"><label for="le">Email</label><input id="le" type="email" autocomplete="username"></div>
+      <div class="field"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+      <button class="btn block" id="loginBtn">Log in</button><div id="lm" class="msg" role="alert"></div>
+    </div>
+
+    <div id="regBox" hidden>
+      <div class="field"><label for="rn">Full name</label><input id="rn" type="text" autocomplete="name"></div>
+      <div class="field"><label for="re">Email</label><input id="re" type="email" autocomplete="username"></div>
+      <div class="field"><label for="rp">Password</label><input id="rp" type="password" autocomplete="new-password"><div class="hint">At least 6 characters. New accounts are student accounts.</div></div>
+      <button class="btn block" id="regBtn">Create account</button><div id="rm" class="msg" role="alert"></div>
+    </div>
+  </div></main>
+</div>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('brand').innerHTML = brandHTML();
+$('cats').innerHTML = ['Classroom','Laboratory','Furniture','Electricity','Internet'].map(c => `<span>${icon(c,16)}${c}</span>`).join('');
+function tab(reg) {
+  $('loginBox').hidden = reg; $('regBox').hidden = !reg;
+  $('tabLogin').setAttribute('aria-selected', !reg); $('tabReg').setAttribute('aria-selected', reg);
+  $('title').textContent = reg ? 'Create your account' : 'Welcome back';
+  $('sub').textContent = reg ? 'Register as a student to submit complaints.' : 'Sign in to submit or manage complaints.';
+}
+$('tabLogin').onclick = () => tab(false); $('tabReg').onclick = () => tab(true);
+$('loginBtn').onclick = async () => {
+  try { const u = await api('POST', '/api/auth/login', { email: $('le').value, password: $('lp').value });
+    location.href = u.role === 'admin' ? '/admin.html' : '/student.html';
+  } catch (e) { show($('lm'), e.message); }
+};
+$('regBtn').onclick = async () => {
+  try { await api('POST', '/api/auth/register', { name: $('rn').value, email: $('re').value, password: $('rp').value });
+    show($('rm'), 'Account created. Switch to Log in to continue.', true);
+  } catch (e) { show($('rm'), e.message); }
+};
+document.addEventListener('keydown', e => { if (e.key === 'Enter') ($('loginBox').hidden ? $('regBtn') : $('loginBtn')).click(); });
+</script></body></html>

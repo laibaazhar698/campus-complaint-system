@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusCare - Admin</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="shell">
+  <aside class="side">
+    <div id="brand"></div>
+    <nav><a href="#" aria-current="page"><span id="dashic"></span>Complaints</a></nav>
+    <div class="foot"><div class="who"><div class="avatar" id="av"></div><div><span class="name" id="who"></span><small>Administrator</small></div></div>
+      <button class="btn ghost" onclick="logout()">Log out</button></div>
+  </aside>
+  <main class="main">
+    <div class="banner"><h1>Complaints overview</h1><p>Review what students have reported and update progress.</p></div>
+    <div class="stats" id="stats"></div>
+    <section class="panel block-gap"><h2>Complaints by category</h2><div class="bars" id="bars"></div></section>
+    <section class="panel">
+      <div class="toolbar"><h2 style="margin:0">All complaints</h2>
+        <div class="seg" id="seg" role="group" aria-label="Filter by status">
+          <button data-f="" aria-pressed="true">All</button><button data-f="Pending" aria-pressed="false">Pending</button>
+          <button data-f="In Progress" aria-pressed="false">In Progress</button><button data-f="Resolved" aria-pressed="false">Resolved</button>
+        </div></div>
+      <div class="tbl"><table><thead><tr><th>Category</th><th>Complaint</th><th>Student</th><th>Location</th><th>Date</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const STATUSES = ['Pending', 'In Progress', 'Resolved'];
+let filter = '';
+$('brand').innerHTML = brandHTML(); $('dashic').innerHTML = icon('Dash', 18);
+async function loadSummary() {
+  const s = await api('GET', '/api/complaints/summary');
+  $('stats').innerHTML = `<div class="stat"><b>${s.total}</b><span>Total complaints</span></div>` +
+    STATUSES.map(k => `<div class="stat ${slug(k)}"><b>${s.byStatus[k]}</b><span>${k}</span></div>`).join('');
+  const max = Math.max(1, ...Object.values(s.byCategory));
+  $('bars').innerHTML = Object.entries(s.byCategory).map(([k, v]) =>
+    `<div class="bar"><div class="lab"><span class="cat-ic c-${slug(k)}" style="width:30px;height:30px;border-radius:9px">${icon(k, 16)}</span>${k}</div><div class="track"><div class="fill" style="width:${v / max * 100}%"></div></div><div class="n">${v}</div></div>`).join('');
+}
+async function loadList() {
+  const list = await api('GET', '/api/complaints' + (filter ? '?status=' + encodeURIComponent(filter) : ''));
+  $('rows').innerHTML = list.length ? list.map(c => `<tr>
+    <td><div class="cc"><span class="cat-ic c-${slug(c.category)}">${icon(c.category, 18)}</span>${esc(c.category)}</div></td>
+    <td><div class="t">${esc(c.title)}</div><div class="d">${esc(c.description)}</div></td>
+    <td>${esc(c.student ? c.student.name : 'Unknown')}<small>${esc(c.student ? c.student.email : '')}</small></td>
+    <td>${esc(c.location)}</td><td>${fmtDate(c.createdAt)}</td>
+    <td><select class="status-sel ${slug(c.status)}" data-id="${esc(c._id)}" aria-label="Status for ${esc(c.title)}">${STATUSES.map(s => `<option ${s === c.status ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('')
+    : `<tr><td colspan="6"><div class="empty" style="border:0">${icon('Inbox', 44)}<b>No complaints found</b>Nothing matches this filter.</div></td></tr>`;
+}
+$('rows').addEventListener('change', async e => {
+  if (!e.target.dataset.id) return;
+  try { await api('PATCH', `/api/complaints/${e.target.dataset.id}/status`, { status: e.target.value });
+    toast('Status updated'); loadSummary(); loadList();
+  } catch (err) { toast(err.message, true); }
+});
+$('seg').addEventListener('click', e => {
+  if (e.target.dataset.f === undefined) return;
+  filter = e.target.dataset.f;
+  document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', b === e.target));
+  loadList();
+});
+requireRole('admin').then(u => { $('who').textContent = u.name; $('av').textContent = u.name.charAt(0).toUpperCase(); loadSummary(); loadList(); });
+</script></body></html>
