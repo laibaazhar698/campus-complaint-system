@@ -37,7 +37,7 @@ router.get('/summary', requireRole('admin'), async (req, res) => {
 // Admin: view all complaints (optional ?status=)
 router.get('/', requireRole('admin'), async (req, res) => {
   const filter = STATUSES.includes(req.query.status) ? { status: req.query.status } : {};
-  const list = await Complaint.find(filter).populate('student', 'name email').sort({ createdAt: -1 });
+  const list = await Complaint.find(filter).populate('student', 'name loginId').sort({ createdAt: -1 });
   res.json(list);
 });
 

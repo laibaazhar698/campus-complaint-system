@@ -1,4 +1,5 @@
 # Campus Complaint and Maintenance Management System
+COMSATS University Islamabad, Sahiwal Campus
 CSE-494 Software Project Management - Final Term (Fall 2026)
 
 CampusCare: students submit complaints about campus facilities; the administrator views them, updates status and sees a summary.
@@ -15,9 +16,10 @@ CampusCare: students submit complaints about campus facilities; the administrato
 3. `npm install`
 4. `npm run seed`   (creates the admin account from .env)
 5. `npm start`      (open http://localhost:3000)
-6. `npm test`       (3 test cases, uses the local MongoDB)
+6. `npm test`       (4 test cases, uses the local MongoDB)
 
-Default admin: admin@campus.local / Admin@123 (change in .env before seeding).
+Default admin: Admin ID `admin` / Admin@123 (change in .env before seeding).
+Students sign in with their registration number (format FA23-BSE-059). Student and Admin sign in from separate panels on the first page.
 
 ## API
 | Method | Path | Role |

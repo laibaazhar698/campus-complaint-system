@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusCare - My complaints</title><link rel="stylesheet" href="style.css"></head><body>
+<title>CampusCare - My complaints | COMSATS Sahiwal</title><link rel="stylesheet" href="style.css"></head><body>
 <header class="topbar"><div id="brand"></div>
   <div class="who"><div class="avatar" id="av"></div><span class="name" id="who"></span><button class="btn ghost" onclick="logout()">Log out</button></div></header>
 <div class="wrap">
-  <div class="banner"><h1 id="hello">Your complaints</h1><p>Report a problem on campus and follow its progress here.</p></div>
+  <div class="banner"><h1 id="hello">Your complaints</h1><p>Report a problem on the Sahiwal campus and follow its progress here.</p></div>
   <div class="cols">
     <section class="panel" aria-labelledby="fh">
       <h2 id="fh">New complaint</h2>
@@ -48,7 +48,7 @@ $('sub').onclick = async () => {
   } catch (e) { show($('m'), e.message); }
 };
 requireRole('student').then(u => {
-  $('who').textContent = u.name; $('av').textContent = u.name.charAt(0).toUpperCase();
+  $('who').textContent = u.name + ' (' + u.loginId + ')'; $('av').textContent = u.name.charAt(0).toUpperCase();
   $('hello').textContent = `Hello, ${u.name.split(' ')[0]}`; load();
 });
 </script></body></html>

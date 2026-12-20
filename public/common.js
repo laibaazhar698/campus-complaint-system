@@ -12,7 +12,7 @@ function icon(name, size = 20) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 function brandHTML() {
-  return `<div class="brand"><div class="mark">${icon('Building', 24)}</div><div><b>CampusCare</b><small>Complaint and Maintenance System</small></div></div>`;
+  return `<div class="brand"><img class="logo" src="/img/logo.webp" alt="COMSATS University Islamabad logo"><div><b>CampusCare</b><small>COMSATS University Islamabad, Sahiwal Campus</small></div></div>`;
 }
 async function api(method, url, body) {
   const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });

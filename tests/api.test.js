@@ -7,7 +7,7 @@ const User = require('../models/User');
 const Complaint = require('../models/Complaint');
 
 let server, base, cookie;
-const email = `test${Date.now()}@campus.local`;
+const regNo = `FA23-TST-${String(Date.now()).slice(-3)}`;
 
 const call = async (method, path, body, ck) => {
   const r = await fetch(base + path, {
@@ -26,16 +26,16 @@ before(async () => {
 });
 
 after(async () => {
-  const u = await User.findOne({ email });
+  const u = await User.findOne({ loginId: regNo });
   if (u) await Complaint.deleteMany({ student: u._id });
-  await User.deleteMany({ email });
+  await User.deleteMany({ loginId: regNo });
   server.close();
   await mongoose.disconnect();
 });
 
 test('TC1 (positive): student registers, logs in and submits a complaint', async () => {
-  assert.strictEqual((await call('POST', '/api/auth/register', { name: 'Test', email, password: 'secret1' })).status, 201);
-  const login = await call('POST', '/api/auth/login', { email, password: 'secret1' });
+  assert.strictEqual((await call('POST', '/api/auth/register', { name: 'Test', regNo, password: 'secret1' })).status, 201);
+  const login = await call('POST', '/api/auth/login', { loginId: regNo, password: 'secret1', role: 'student' });
   assert.strictEqual(login.status, 200);
   cookie = login.cookie;
   const res = await call('POST', '/api/complaints',
@@ -52,4 +52,9 @@ test('TC2 (negative): complaint with missing fields is rejected', async () => {
 test('TC3 (negative): student cannot access the admin summary', async () => {
   const res = await call('GET', '/api/complaints/summary', null, cookie);
   assert.strictEqual(res.status, 403);
+});
+
+test('TC4 (negative): student account cannot sign in through the admin panel', async () => {
+  const res = await call('POST', '/api/auth/login', { loginId: regNo, password: 'secret1', role: 'admin' });
+  assert.strictEqual(res.status, 401);
 });
